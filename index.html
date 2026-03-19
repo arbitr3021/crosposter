@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossPost Bot — Один пост, три платформи</title>
+  <meta name="description"
+    content="Автоматичний кроспостинг між Telegram, Viber та Instagram. Надішли фото в Telegram — бот сам опублікує скрізь. Ідеально для байєрів, блогерів та бізнесу." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="logo-icon">⚡</span>
+        CrossPost<span class="accent">Bot</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#how">Як це працює</a></li>
+        <li><a href="#features">Можливості</a></li>
+        <li><a href="#audience">Для кого</a></li>
+        <li><a href="#cta" class="btn btn--sm">Спробувати</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#how" class="mobile-link">Як це працює</a></li>
+      <li><a href="#features" class="mobile-link">Можливості</a></li>
+      <li><a href="#audience" class="mobile-link">Для кого</a></li>
+      <li><a href="#cta" class="mobile-link">Спробувати</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <div class="orb orb--1"></div>
+      <div class="orb orb--2"></div>
+      <div class="orb orb--3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge animate-fade-up">
+          <span class="badge-dot"></span>
+          Автоматизація контенту нового покоління
+        </div>
+        <h1 class="hero__title animate-fade-up delay-1">
+          Один пост —<br />
+          <span class="gradient-text">три платформи</span><br />
+          одночасно
+        </h1>
+        <p class="hero__desc animate-fade-up delay-2">
+          Надішли фото в Telegram і бот миттєво опублікує його у <strong>Viber</strong> та <strong>Instagram</strong>.
+          Без копіювання, без втрат часу — просто більше охоплення.
+        </p>
+        <div class="hero__actions animate-fade-up delay-3">
+          <a href="#cta" class="btn btn--primary btn--lg">
+            <span>Почати безкоштовно</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="#how" class="btn btn--ghost btn--lg">Дивитись демо</a>
+        </div>
+        <div class="hero__stats animate-fade-up delay-4">
+          <div class="stat">
+            <span class="stat__num">3×</span>
+            <span class="stat__label">охоплення аудиторії</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat__num">0 сек</span>
+            <span class="stat__label">часу на публікацію</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat__num">100%</span>
+            <span class="stat__label">автоматично</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual animate-fade-left delay-2">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="chat-header">
+              <div class="chat-avatar">🤖</div>
+              <div>
+                <div class="chat-name">CrossPostBot</div>
+                <div class="chat-status">в мережі</div>
+              </div>
+            </div>
+            <div class="chat-messages">
+              <div class="msg msg--in">
+                <div class="msg__img">🖼️</div>
+                <div class="msg__text">Нова колекція! 🔥</div>
+              </div>
+              <div class="msg msg--bot typing" id="typingMsg">
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+              </div>
+              <div class="msg msg--bot hidden" id="botReply">
+                <div class="msg__text">✅ Опубліковано скрізь!</div>
+                <div class="platforms-sent">
+                  <span class="plat plat--tg">TG ✓</span>
+                  <span class="plat plat--vb">Viber ✓</span>
+                  <span class="plat plat--ig">IG ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating platform bubbles -->
+          <div class="bubble bubble--tg" title="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.02 9.52c-.148.659-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.883.701z" />
+            </svg>
+          </div>
+          <div class="bubble bubble--vb" title="Viber">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11.4 0C7.423.07 3.633 1.763 1.07 4.678A11.65 11.65 0 000 11.04c-.054 4.037 1.29 7.83 3.762 10.671.66.752 1.49 1.29 2.41 1.69.066.028.13.06.195.09l.085.037.045.017.04.015a4.1 4.1 0 001.573.36c.2.004.4-.01.6-.043.31-.054.61-.15.89-.29a3.8 3.8 0 00.94-.612c.137-.128.263-.265.376-.41l1.06-1.372c.23-.306.322-.684.257-1.053-.065-.368-.283-.69-.6-.892l-1.685-1.082a1.483 1.483 0 00-1.945.31l-.51.652a.423.423 0 01-.56.093C5.4 18.5 3.6 16.8 2.567 14.78a.413.413 0 01.107-.549l.657-.48a1.48 1.48 0 00.444-1.906L2.64 9.977a1.49 1.49 0 00-1.327-.736H1.3c-.369.002-.725.125-1.012.35-.29.228-.495.543-.58.895-.03.12-.055.24-.072.36H0c.04-.32.097-.64.173-.955.365-1.52 1.223-2.9 2.45-3.97C4.01 4.35 5.715 3.5 7.62 3.29c1.27-.143 2.558.05 3.73.56.71.31 1.36.75 1.9 1.3l.28.3c.12.14.23.29.33.44.6.88.74 2.0.38 3.0a3.62 3.62 0 01-.85 1.35c-.37.37-.82.64-1.31.79l-.02.006c-.4.11-.82.13-1.23.04l-.12-.03c-.14-.04-.27-.1-.4-.17-.39-.22-.72-.55-.93-.96-.08-.16-.14-.33-.17-.51-.05-.26-.04-.53.03-.78.14-.5.5-.91.98-1.1.24-.1.5-.13.76-.09l.14.03c.11.03.21.07.3.12.3.16.52.43.62.75.04.14.06.28.05.43 0 .07-.01.14-.03.2-.03.12-.09.24-.18.33-.18.19-.44.28-.7.26l-.1-.01c-.1-.02-.2-.06-.28-.12-.17-.12-.28-.31-.31-.52l-.01-.1.01-.1c.02-.18.1-.34.24-.46.14-.12.32-.18.5-.17.08 0 .16.01.24.04.16.06.29.17.37.31.06.1.09.21.09.33 0 .05 0 .1-.01.15-.02.09-.06.18-.12.26-.06.08-.14.14-.23.19-.09.05-.19.07-.29.07h-.03c-.09 0-.18-.02-.26-.06l-.08-.04c-.15-.08-.26-.21-.32-.37l-.03-.09c-.03-.12-.03-.24 0-.36.06-.22.22-.4.43-.5.21-.09.44-.1.66-.02.22.09.4.26.48.48.07.2.07.42 0 .61-.07.19-.2.35-.37.45a.817.817 0 01-.56.12l-.1-.02c-.19-.05-.36-.16-.49-.31-.12-.16-.19-.36-.19-.56v-.04c.01-.23.09-.44.24-.61.15-.16.35-.27.57-.29l.13-.01.13.01c.25.03.48.14.65.33.17.18.27.42.27.67 0 .05 0 .1-.01.15a1.34 1.34 0 01-.33.75c-.2.22-.47.37-.76.42l-.17.02a1.55 1.55 0 01-1.15-.43c-.3-.3-.47-.71-.47-1.13 0-.06 0-.12.01-.18.04-.47.26-.91.62-1.22.35-.31.81-.48 1.28-.46.06 0 .12.01.18.01.5.05.96.28 1.3.66.34.37.52.86.5 1.36 0 .08 0 .16-.01.24a2.42 2.42 0 01-.59 1.4c-.38.43-.9.71-1.47.78l-.22.02c-.66.03-1.3-.22-1.77-.7-.46-.47-.71-1.11-.7-1.77.01-.08.01-.16.02-.24.07-.7.38-1.37.88-1.87.5-.5 1.16-.81 1.86-.88.1-.01.2-.01.3-.01h.03c.82 0 1.62.32 2.21.9.59.57.93 1.36.95 2.17V12c0 .1 0 .2-.01.3-.07.88-.46 1.71-1.1 2.33-.63.62-1.47.99-2.35 1.04-.1.01-.2.01-.3.01-.97 0-1.9-.38-2.59-1.06-.68-.67-1.07-1.58-1.09-2.52 0-.12-.01-.23-.01-.35 0-1.1.43-2.16 1.19-2.95S9.16 7.97 10.26 7.9l.33-.01c1.36 0 2.66.53 3.63 1.47.96.95 1.52 2.23 1.55 3.57v.35c0 1.5-.59 2.93-1.62 4.0-.23.24-.48.46-.74.66 1.93-1.25 3.24-3.3 3.52-5.55.07-.48.1-.96.1-1.44 0-2.87-1.12-5.62-3.12-7.66A10.9 10.9 0 0011.4 0z" />
+            </svg>
+          </div>
+          <div class="bubble bubble--ig" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM LOGOS STRIP -->
+  <section class="platforms-strip">
+    <div class="container">
+      <p class="strip__label">Підключається до</p>
+      <div class="strip__logos">
+        <div class="platform-logo">
+          <svg class="logo-svg logo-tg" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.02 9.52c-.148.659-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.883.701z" />
+          </svg>
+          <span>Telegram</span>
+        </div>
+        <div class="platform-arrow">→</div>
+        <div class="platform-logo">
+          <svg class="logo-svg logo-vb" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.4 0C5.16.1.2 5.17.2 11.41c0 2.01.54 3.99 1.56 5.73L.2 24l6.97-1.55a11.21 11.21 0 005.23 1.29c6.24 0 11.27-5.03 11.4-11.27C23.93 6.2 18.27.1 11.4 0zm6.12 17.79c-.3.83-1.47 1.52-2.41 1.72-.64.13-1.48.24-4.3-.93-3.62-1.5-5.95-5.17-6.13-5.41-.17-.24-1.43-1.9-1.43-3.62 0-1.72.9-2.57 1.22-2.92.32-.35.7-.44.93-.44h.66c.21 0 .5-.08.78.6l1.11 2.7c.09.22.15.47.01.7l-.38.58-.54.64c.24.39 1 1.56 2.16 2.57 1.49 1.28 2.74 1.68 3.13 1.87.39.19.62.16.85-.1l.77-.92c.23-.27.46-.22.77-.13l2.43.97c.32.13.53.19.61.3.08.11.08.67-.22 1.5z" />
+          </svg>
+          <span>Viber</span>
+        </div>
+        <div class="platform-arrow">→</div>
+        <div class="platform-logo">
+          <svg class="logo-svg logo-ig" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+          </svg>
+          <span>Instagram</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO SECTION -->
+  <section class="section demo-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Демо</span>
+        <h2 class="section-title">Кроспостинг за <span class="gradient-text">один клік</span></h2>
+        <p class="section-sub">Надішли пост один раз — бот автоматично публікує на всіх платформах</p>
+      </div>
+
+      <div class="demo-stage">
+        <!-- LEFT PHONE: Telegram -->
+        <div class="demo-phone demo-phone--left">
+          <div class="demo-phone__label demo-phone__label--tg">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.02 9.52c-.148.659-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.883.701z" />
+            </svg>
+            TELEGRAM: Надсилання
+          </div>
+          <div class="demo-phone__frame demo-phone__frame--tg">
+            <div class="dp-header dp-header--tg">
+              <div class="dp-back">‹</div>
+              <div class="dp-avatar dp-avatar--tg">КК</div>
+              <div class="dp-info">
+                <div class="dp-name">Клієнти 🇺🇦</div>
+                <div class="dp-sub">16 уч. повідомлення</div>
+              </div>
+              <div class="dp-actions">⋮</div>
+            </div>
+            <div class="dp-messages">
+              <div class="dp-msg-date">сьогодні</div>
+              <div class="dp-msg dp-msg--sender">Олексій</div>
+              <div class="dp-msg-bubble dp-msg-bubble--tg">
+                <div class="dp-product-img">
+                  <div class="dp-boot-img">👢</div>
+                </div>
+                <div class="dp-msg-text">
+                  <strong>НОВИНКА!</strong> Стильні шкіряні черевики 👢<br />
+                  📍 Розміри: 40-45.<br />
+                  Ціна: <strong>2500 грн.</strong><br />
+                  Замовляйте!
+                </div>
+                <div class="dp-msg-time">14:32</div>
+              </div>
+            </div>
+            <div class="dp-action-btn dp-action-btn--tg" id="demoBtn">
+              🚀 КРОСПОСТИНГ У VIBER
+              <div class="dp-finger">👆</div>
+            </div>
+            <div class="dp-input-bar">
+              <span class="dp-attach">📎</span>
+              <div class="dp-input-field">Повідомлення</div>
+              <span class="dp-mic">🎙</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: Bot + Arrow -->
+        <div class="demo-center">
+          <div class="demo-center__title">МИТТЄВА<br />ПЕРЕДАЧА</div>
+          <div class="demo-bot" id="demoBot">
+            <div class="demo-bot__body">🤖</div>
+            <div class="demo-bot__glow"></div>
+          </div>
+          <div class="demo-arrow" id="demoArrow">
+            <div class="demo-arrow__line"></div>
+            <div class="demo-arrow__head">▶</div>
+          </div>
+          <div class="demo-progress" id="demoProgress">
+            <div class="demo-progress__bar" id="demoProgressBar"></div>
+          </div>
+          <div class="demo-status" id="demoStatus">
+            <span class="demo-status__dot"></span>
+            Передано успішно ✓
+          </div>
+        </div>
+
+        <!-- RIGHT PHONE: Viber -->
+        <div class="demo-phone demo-phone--right">
+          <div class="demo-phone__label demo-phone__label--vb">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M11.4 0C5.16.1.2 5.17.2 11.41c0 2.01.54 3.99 1.56 5.73L.2 24l6.97-1.55a11.21 11.21 0 005.23 1.29c6.24 0 11.27-5.03 11.4-11.27C23.93 6.2 18.27.1 11.4 0zm6.12 17.79c-.3.83-1.47 1.52-2.41 1.72-.64.13-1.48.24-4.3-.93-3.62-1.5-5.95-5.17-6.13-5.41-.17-.24-1.43-1.9-1.43-3.62 0-1.72.9-2.57 1.22-2.92.32-.35.7-.44.93-.44h.66c.21 0 .5-.08.78.6l1.11 2.7c.09.22.15.47.01.7l-.38.58-.54.64c.24.39 1 1.56 2.16 2.57 1.49 1.28 2.74 1.68 3.13 1.87.39.19.62.16.85-.1l.77-.92c.23-.27.46-.22.77-.13l2.43.97c.32.13.53.19.61.3.08.11.08.67-.22 1.5z" />
+            </svg>
+            VIBER: Автопублікація
+          </div>
+          <div class="demo-phone__frame demo-phone__frame--vb">
+            <div class="dp-header dp-header--vb">
+              <div class="dp-back">‹</div>
+              <div class="dp-avatar dp-avatar--vb">🛍</div>
+              <div class="dp-info">
+                <div class="dp-name">Одяг та Взуття 👟</div>
+                <div class="dp-sub">1 груп., спільнота</div>
+              </div>
+              <div class="dp-actions">⋮</div>
+            </div>
+            <div class="dp-messages">
+              <div class="dp-msg-date">14:33</div>
+              <div class="dp-bot-label">МАГАЗИН (БОТ)</div>
+              <div class="dp-msg-bubble dp-msg-bubble--vb" id="viberMsg">
+                <div class="dp-product-img">
+                  <div class="dp-boot-img">👢</div>
+                </div>
+                <div class="dp-msg-text">
+                  <strong>НОВИНКА!</strong> Стильні шкіряні черевики 👢<br />
+                  📍 Розміри: 40-45.<br />
+                  Ціна: <strong>2500 грн.</strong><br />
+                  Замовляйте!
+                </div>
+                <div class="dp-msg-time">14:33</div>
+              </div>
+            </div>
+            <div class="dp-input-bar">
+              <span class="dp-attach">📎</span>
+              <div class="dp-input-field">Повідомлення</div>
+              <span class="dp-mic">🎙</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom badges -->
+      <div class="demo-badges">
+        <div class="demo-badge demo-badge--tg">✓ Telegram</div>
+        <div class="demo-badge demo-badge--vb">✓ Viber</div>
+        <div class="demo-badge demo-badge--ig">✓ Instagram</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Як це працює</span>
+        <h2 class="section-title">Три кроки до повного охоплення</h2>
+        <p class="section-sub">Жодного складного налаштування. Просто підключи і публікуй.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-step="1">
+          <div class="step__icon">
+            <div class="step__num">1</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 3v18" />
+            </svg>
+          </div>
+          <div class="step__content">
+            <h3>Підключи бота</h3>
+            <p>Запусти CrossPostBot в Telegram та підключи свої акаунти Viber і Instagram. Займе менше 2 хвилин.</p>
+          </div>
+          <div class="step__connector"></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step__icon">
+            <div class="step__num">2</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 14.899A7 7 0 1115.71 8h1.79a4.5 4.5 0 010 9H5a5 5 0 01-1-9.9M12 12v9M8 17l4 4 4-4" />
+            </svg>
+          </div>
+          <div class="step__content">
+            <h3>Надішли фото + текст</h3>
+            <p>Просто відправ зображення з підписом у бота. Можна з телефону, планшета або комп'ютера.</p>
+          </div>
+          <div class="step__connector"></div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step__icon">
+            <div class="step__num">3</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div class="step__content">
+            <h3>Публікація скрізь миттєво</h3>
+            <p>Бот автоматично публікує контент у Viber та Instagram. Ти отримуєш підтвердження.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Можливості</span>
+        <h2 class="section-title">Все що потрібно для центру управління контентом</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card--big">
+          <div class="feature-icon">🚀</div>
+          <h3>Миттєва публікація</h3>
+          <p>Контент з'являється на всіх платформах одночасно, секунди після відправки. Жодних затримок, жодної черги.
+          </p>
+          <div class="feature-glow"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Управління з телефону</h3>
+          <p>Весь контроль прямо в Telegram. Не потрібно відкривати окремі застосунки.</p>
+          <div class="feature-glow"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>Фото + підпис</h3>
+          <p>Зображення та текст передаються без спотворень. Підпис залишається нижче фото.</p>
+          <div class="feature-glow"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Підтвердження</h3>
+          <p>Бот повідомляє коли публікація успішна або якщо виникла помилка.</p>
+          <div class="feature-glow"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Без рутини</h3>
+          <p>Нема копіювання. Нема вставки. Нема перемикання між застосунками. Бот все зробить сам.</p>
+          <div class="feature-glow"></div>
+        </div>
+        <div class="feature-card feature-card--big">
+          <div class="feature-icon">📈</div>
+          <h3>Більше охоплення — більше продажів</h3>
+          <p>Аудиторія на різних платформах — це різні покупці. Дістань і тих і інших одним постом.</p>
+          <div class="feature-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IS IT FOR -->
+  <section class="section audience" id="audience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Для кого</span>
+        <h2 class="section-title">Незамінний інструмент для тих, хто продає</h2>
+      </div>
+      <div class="audience-cards">
+        <div class="audience-card">
+          <div class="audience-emoji">🛍️</div>
+          <h3>Байєри</h3>
+          <p>Щодня нові надходження? Публікуй все одним дотиком у всі свої канали одночасно.</p>
+        </div>
+        <div class="audience-card audience-card--accent">
+          <div class="audience-emoji">📸</div>
+          <h3>Блогери</h3>
+          <p>Охоплюй аудиторію на Viber та Instagram без додаткових зусиль. Більше підписників, більше залученості.</p>
+        </div>
+        <div class="audience-card">
+          <div class="audience-emoji">🏪</div>
+          <h3>Онлайн-магазини</h3>
+          <p>Не втрачай клієнтів, які є тільки в одному месенджері. Будь скрізь, де є твій покупець.</p>
+        </div>
+        <div class="audience-card">
+          <div class="audience-emoji">💼</div>
+          <h3>Бізнес</h3>
+          <p>Оголошення, акції, новини — один раз відправив, і вся аудиторія вже знає.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" id="cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-box__bg"></div>
+        <div class="cta-box__content">
+          <div class="cta-badge">🔥 Безкоштовний доступ</div>
+          <h2 class="cta-title">Готовий публікувати скрізь одночасно?</h2>
+          <p class="cta-desc">Підключи CrossPostBot зараз і перестань витрачати час на повторювану роботу.</p>
+          <a href="https://t.me/appa_web" class="btn btn--primary btn--xl" id="ctaBtn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.02 9.52c-.148.659-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.883.701z" />
+            </svg>
+            Запустити в Telegram
+          </a>
+          <p class="cta-note">Безкоштовно · Без реєстрації · Налаштування за 2 хвилини</p>
+        </div>
+        <div class="cta-platforms">
+          <div class="cta-plat cta-plat--tg">TG</div>
+          <div class="cta-arrow">⟶</div>
+          <div class="cta-plat cta-plat--vb">VB</div>
+          <div class="cta-plus">+</div>
+          <div class="cta-plat cta-plat--ig">IG</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="nav__logo">
+        <span class="logo-icon">⚡</span>
+        CrossPost<span class="accent">Bot</span>
+      </div>
+      <p class="footer__copy">© 2025 CrossPostBot. Зроблено для тих, хто цінує час.</p>
+      <div class="footer__links">
+        <a href="#">Умови використання</a>
+        <a href="#">Підтримка</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
